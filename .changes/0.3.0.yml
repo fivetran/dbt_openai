@@ -41,6 +41,7 @@ schema_data_changes:
     new: '`cost_unit` lowercased (`credits`, `usd`)'
     notes: '`cost_unit` is also added to the uniqueness test on `openai__compliance_cost_report`,
       since both units appear on 2026-10-10.'
+    is_breaking: true
   - models:
     - '`openai__code_report`'
     change_type: Field value change
@@ -70,10 +71,10 @@ new_features:
     credits in both `openai__compliance_cost_report` (`total_cost_usd`) and `openai__code_report`
     (`estimated_cost_amount`). It replaces `openai__code_report_credit_rate`, which
     is still read when `openai__credit_rate` isn't set. See the [README](https://github.com/fivetran/dbt_openai/blob/main/README.md#pricing-credits-in-usd).
+under_the_hood:
 - description: Documents the Compliance cost log changes in the DECISIONLOG, including
     why rollback events with negative cost are kept, and documents the three SKU name
     formats and how to parse the token type from them.
-under_the_hood:
 - description: Adds an `accepted_values` test (warn severity) on `cost_unit` in `stg_openai__compliance_cost_billing`,
     so a new cost unit is flagged instead of dropped from both cost columns.
 - description: Updates the Compliance seed data to match the connector schema and
@@ -82,4 +83,4 @@ under_the_hood:
 - description: Adds the `integrity_compliance_cost_report` validation test, which
     ties `openai__compliance_cost_report` totals to the billing source, and a `Credit
     Rate` test scenario.
-date: '2026-11-27'
+date: '2026-12-02'
