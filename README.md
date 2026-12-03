@@ -64,7 +64,7 @@ Include the following openai package version in your `packages.yml` file if you 
 ```yml
 packages:
   - package: fivetran/openai
-    version: [">=0.2.0", "<0.3.0"]
+    version: [">=0.3.0", "<0.4.0"]
 ```
 
 ### Define database and schema variables
@@ -151,7 +151,7 @@ vars:
 ```
 
 This adds two columns, each omitted entirely (not nulled) when the variable isn't set:
-- `total_cost_usd` in `openai__compliance_cost_report`: `cost_usd` plus `credits` priced at your rate, so spend before and after 2026-10-10 can be summed.
+- `total_cost_usd` in `openai__compliance_cost_report`: `cost_usd` plus `credits` priced at your rate, so spend before and after 2026-10-10 can be summed. A line item billed in any unit other than `credits` or `usd` adds 0 to this column, and the `accepted_values` test on `cost_unit` warns when that happens.
 - `estimated_cost_amount` in `openai__code_report`: `credits` priced at your rate.
 
 `openai__code_report_credit_rate`, the earlier name for this variable, still works if `openai__credit_rate` isn't set.

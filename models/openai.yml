@@ -278,4 +278,4 @@ models:
       - name: estimated_cost_usd_currency
         description: ISO currency code for `estimated_cost_usd_amount`.
       - name: total_cost_usd
-        description: "`cost_usd` plus `credits` priced at the `openai__credit_rate` variable (USD per credit), so spend before and after OpenAI's 2026-10-10 switch to USD can be summed. Only present when that variable is set."
+        description: "`cost_usd` plus `credits` priced at the `openai__credit_rate` variable (USD per credit), so spend before and after OpenAI's 2026-10-10 switch to USD can be summed. Only present when that variable is set. A line item with a `cost_unit` other than `credits` or `usd` has null `credits` and `cost_usd`, and adds 0 here rather than null; the warn-level `accepted_values` test on `cost_unit` flags it."
