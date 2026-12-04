@@ -24,7 +24,6 @@
 ## Under the Hood
 - Documents the Compliance cost log changes in the DECISIONLOG, including why rollback events with negative cost are kept, and documents the three SKU name formats and how to parse the token type from them.
 - Adds an `accepted_values` test (warn severity) on `cost_unit` in `stg_openai__compliance_cost_billing`, so a new cost unit is flagged instead of dropped from both cost columns.
-- Updates the Compliance seed data to match the connector schema and adds USD-era line items, mixed-case and new products, and a rollback and re-issue cycle. Adds Codex seed rows with no credits.
 - Adds a `Credit Rate` test scenario.
 
 # dbt_openai v0.2.0
