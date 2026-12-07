@@ -48,7 +48,7 @@ By default, this package materializes the following final tables:
 To use this dbt package, you must have the following:
 
 - At least one Fivetran OpenAI Platform/Enterprise connection syncing data into your destination.
-- A **BigQuery**, **Snowflake**, **Redshift**, **Databricks**, **PostgreSQL**, or **DuckDB** destination.
+- A **BigQuery**, **Snowflake**, **Redshift**, **Databricks**, **PostgreSQL**, or **DuckDB** destination, or a Fivetran **Managed Data Lake Service (MDLS)** destination with [Lake Compute](https://docs.getdbt.com/docs/lake-compute) enabled (requires dbt v2).
 
 ## How do I use the dbt package?
 You can either add this dbt package in the Fivetran dashboard or import it into your dbt project:
@@ -64,7 +64,7 @@ Include the following openai package version in your `packages.yml` file if you 
 ```yml
 packages:
   - package: fivetran/openai
-    version: [">=0.3.0", "<0.4.0"]
+    version: [">=0.4.0", "<0.5.0"]
 ```
 
 ### Define database and schema variables

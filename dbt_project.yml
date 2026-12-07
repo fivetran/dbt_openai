@@ -1,5 +1,5 @@
 name: 'openai'
-version: '0.3.0'
+version: '0.4.0'
 
 config-version: 2
 require-dbt-version: [">=1.10.0", "<3.0.0"]
@@ -18,8 +18,8 @@ models:
     +materialized: table
     staging:
       +schema: openai_staging
-      +materialized: view
+      +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
     intermediate:
       +materialized: ephemeral

@@ -9,7 +9,7 @@
         ({{ column }} rlike '{{ pattern }}')
     {%- elif target.type == 'bigquery' -%}
         regexp_contains({{ column }}, '{{ pattern }}')
-    {%- elif target.type == 'duckdb' -%}
+    {%- elif target.type in ('duckdb', 'lakecompute') -%}
         regexp_matches({{ column }}, '{{ pattern }}')
     {%- else -%}
         regexp_like({{ column }}, '{{ pattern }}')
